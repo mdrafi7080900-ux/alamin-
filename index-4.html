@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Up Jobs</title>
+
+    <!-- PWA setup (all inline, single file) -->
+    <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIldvcmsgVXAgSm9icyIsICJzaG9ydF9uYW1lIjogIldvcmsgVXAiLCAiZGVzY3JpcHRpb24iOiAiUHJlbWl1bSBkYWlseSBwcm9kdWN0aXZpdHkgdHJhY2tlciIsICJzdGFydF91cmwiOiAiLiIsICJzY29wZSI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwOTA5MGIiLCAidGhlbWVfY29sb3IiOiAiIzA5MDkwYiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQU1BQUFBREFDQVlBQUFCUzNHd0hBQUFLdWtsRVFWUjRuTzNjVzR5Y1pSa0g4UCtVcGUwNjA1MWpXOXJTMHZNQmV3QVNEQnBJTUdqQUNDRUVEWjZDQm9rU0pVQ0Nod2dKUklra0VDV2FhS0lKVjk1NXAxZmVlT2VGQ1JlbUo5cFN3Sm8yZFdrN3N6dW5yOVBkdHJ0ZXJOTnMyNW1kOS9TODczZjQvMjdvYnIvMy9WNmU1MzIrOTVsSlozS0ltZkh4L0h6b05aQ3NYaS9LaFY1RFg5Q0ZjTE5UWDZpaThINVRibm9heFdjeGVMc1JOejdwOGxFSTRqZmd4aWRia29VZ05qRTNQcmttVVFqT0orVEdKMmt1QzJHWnE0a0Fibjd5dytVK2MxSkozUGdVaXUxcFlGMEEwcHUvVis5S1RrOGVqTmNLb3ZQYkZJRlZBYmplL0wxNjIrVjBGR1BqdFFtbjg1a1dnWEVCdU5yOHZYckx4VFNVWU9PMW9wTjVUSXJBcUFCY2JQNWVmZHAyQ2txWjhWclplZzdkSXRBdUFOdk5mNmsrWlRPY01tQmxyV0kxWHFjSXRBckFadk5mcWpkTWgxSkdyYXhWamNlcUZvRnlBZGh0L2d1bVF5bmpWdFpXRzQ5VktRS2xBckRaL0RQMTg2WkRpUUFBSzJwcmpNZU9Lb0tSQldDNitXZnE1MHlHRVEyMW9yYldhTnhTUlRCbXZKb2x6TlFuQWN4SlRFMFpObE9meElyYU9xZHpMbmtDbUR6OVordi9OVjhOa1lMbHRmWGFZNGFkQWtNTHdHenpuOVVkUW1Sa2VXMkQ5cGhCUmVDc0JacXRud0hiSHZKbHRuNEd5MnNicmVjWmVBTG9QdjB2MTA5Ykw0VEl4SzIxVFZyWDMzZ0tPRG9CK0sraEtabHVPZ0gwbi82bjNLMkd5TUN0dFMxYTF5OCtCYXdLNEVyOTMxbzNKcEl5VnR1cWZPM1FBdERiL0I4cjM1REloN0hhTnVWciswVmcvaG9neDNkOEtQbXVuUUE2VC8rcmpaTXlxeUd5ZEV0MXAvSzF2VjZVTXp3QitQU25kTkErQWE0MmpzdXRoc2lCVzZwN2xLNjdkZ0xvdEQ4NXZ1ZFBLVEUrbnAvUDlmK2dNbUN1Y1ZSMlJVU09MS3Z1VmJwTzh6VUFuLzZoTEt2dXcxempTT2hscEk1V0FiRDlDU05YM2Ivd1g4YmZPZVVDbUc4Y0JOLzlDWTN4VnpYZk9JaGM5YTZSMTQycHZ3RG0weWVFWFBYdVJUOHhCNjRwbndBOGZnT28zblBkajh5QmV4cXZBWGo4aHNjY3VLWlJBSHo2ZUZXOWQ4QXZtUVBYbEFvZzEzZ1BETDVmZzZMTkZraVBTclFVVHdBZXZUN05WKzhiOGpmTWcydUtCY0FuankvejFjOE8vSDJ1OFU4d0QrNnB0VUFNdkRmRElzMGM2SFBYQXZIREwxN01WZTRmL3BmTWdRaTJRREV4VjNsZ3hCWE1nUVMyUUFuQkhNamd1MEF4Y0xYeW9NSlZ6SUVFdGtDSndSeElVR3lCK1BTUmNxWHlrTkoxeklFTW5nQUJYYWw4UWVOcTVrQUNDeUF4bUFNSmJJRUN1Vng1V090NjVrQUdUNEFBTGxjZU1SakZIRWhnQVNRR2N5Q0JMWkJuczVVdkc0MWpEbVR3QlBCb3R2S294V2ptUUFJTElER1lBd2xzZ1R5WnFUeHVQSGJGMUYvQmZ3b2hneWRBSWpEK1VsZ0FIc3hVbnJDY2dmR1h3aFpJMktYS2s5WnpNUDV5RkQ4UnhpZFFVSXkvR0xaQWdpNlZ2K3BvSnNaZkNsc2dJYjN5VTg3bVl2emw4QVJJQk1aZkNndEFRSy84ZGNjek12NVMyQUk1ZHJIOFRlZHpNdjV5ZUFJa0F1TXZoZDhLNGRERjh0TkNNelArVW5nQ0pBTGpMNFZmak9WSVZQNk8yTnlNdnh5MlFBNUU1V2VFNzhENFMyRUxsQWlNdnhTMlFKYTY1V2RGNXk5TXZ3c1dnQnkyUUJhNjVlOTV1QXRqTDRrdFVPd3g5cExZQWhucWxKL3pjaC9HWGhaYm9OaGo3Q1h4QXpFR09xVWYrcnNaWXkrS0xaQ21kdWw1ci9kajdHV3hCWW85eGw0UzN3WFMwQzY5R09DZUwzaS81ekFUemQrR1hvSnpiSUVVdFVvdmhWNUNVTVhtYjVER0J5RmJJQnFwMkh3SGFkMERiSUVVdEVvdmgxNUNZT25OUDF1Z0VacWxINFZlUWxDbDVxK1ErUUpJNi9GSFN5czEzMGJhYzg4V2FBbk4wazlETHlHWVV2TXRaQ0h2L0ZZSUdpZ3JPZWNKTU1SMDZaWFFTd2ltM0h3VFdjazVDMkNBNmRLcm9aY1FUTG41UzJRcDMyeUI2SnBLOHcyay9VWHZqWGdDM0dDcTlGcm9KUVNVblR6M3NRQVdtU3E5SG5vSndWU2FQMGRXOHJ3WVd5QkN0Zms2c3RiNjlQRURNZi9YS1A0aTlCS0NxTFplUXhhZi9IMXNnUUEwaW0rRVhrSkE2Yzd0S0d5Qk1xeldlaFZaYlgzNk1uOEMxSXR2aGw1Q0VMWFdLMGh6WGxWbHZnQ3lxTmI2R1pqVEJabHVnUzRVM3dxOWhDRFNtazhUbVQwQkxoVGZEcjJFSUZhM2ZvSTA1dE5VWmdzZ2kxYTNmZ3ptOG5xWmJJSE9GMzhkZWduZXJXbTlqS3kvNHpOSTVrNkE4OFYzUWk4aGtQVGswQ1YrSkRJRDFyUmVBbk00V0tZK0ZIK3VtTDR2ZGhwbGJldEY4T2svWE9aYW9DeFoyM29Cek4zU010TUNuU3YrTHZRU3ZGcmJlaDVweUp1MFRMUkFueFIvSDNvSjNpVTlaNzZ3QlVxaDIxby9BSE9tSnZVdDBDZkZQNFJlZ2xlM3RaNURrdlBsVytwYm9IV3Q3d2U5LzJUeGo5N3V0ZkQvbXR4Y2hjQlBoS1VKODZRdDlTMVFTSk1UNzNxNzE3cjJzMkNlOUtXK0JjcUM5ZTN2Z3EyUEdiNExsSERyMjgrQStUSEhGaWp4bUJzYmJJRVNiRVA3MitEVDN3NWJJQ0ZuSi80a092K0c5dE5nWHV5eEJVcWdEZTF2Z1RseGd5MVFBakVmN3JBRlNwamIyOThBOCtFT1c2QUV1YjM5TlRBWGJyRUZFbkJtNHMvTzU5ellmZ3A4OHJ2SEV5QXhtQU1KZkEyUUFCdmJYd0Z6SUlNRkVITWIyMCtDOFplVHlTL0dTb3BON1NmQTFrY1dUd0RIVGsvOHhlRnNqTHMwZmlBbXBqWjFIZ2NMUUI1Ym9CaTZvL01ZMlByNHdSWW9adTdvUEFyRzJ4OFdRT3d3MWo2eEJYTG9QNnYrWmpWK2MrZExZT3ZqRjArQW1OamNlUVNNczM4c2dCalkzSGtZakhFWWJJRUMyOUw1SXRqMmhNTVR3SkZUcS81dU9KS3hEWWtGRU5DV3prTmdiTU5pQ3hUSTFzN253ZFluUEo0QUFXenRQQWpHTkI1WUFFRXdubkhCRnNpQmoxZjlRL25hYlowSHdOWW5QbmdDZUxTdGN6OFl5M2poWjRJOTJkYjVIQmpIK09HM1FuakNHTVlUV3lBUHRuZnVBMk1ZVDRxZkNPUFJQY3hIaGZlVy9QdnQzYytBclU5OHNRVVN0S043TC9qa2p6ZTJRS0lZdDdqanUwQkNkblR2QWVNV2Ywb0Y4R0hoWDlqWnZWdDZMYW14RUNzKy9aTkE4UVFBbU5DYm5Td2N2T2wzTzd0M2diRktEbzBDNEhHdWhuRktFdVVDNER0Qm8rM3E3Z09mL3NreTF1dEZ1Zkh4dkVMV21OaWw3T3J1QldPVVBNb253QWVGbzlqVnZWTnlMWW0xRUJlMlBuSHlRZUdZMG5VYXJ3SFlCaTEyb25EODJwOFpsK1RTS2dBZThUZmIzZDBOeGlXNXRBcmdST0VFZG5kM1NxMGxjUlppd2RZbmJrNFVUaXBmT3dZQTZpK0VlZHozN2VudUFKLzh5ZGJyUmJsYy93ZlZBZ0NBUGQzdE1pc2lzblM4OEpIeXRiMWVsTk44RGRESFk1L1NJYmY0QjUxVDRNN3VGdmVySWJKd3JIQksrZHBlTDhvQjJ1OENMY0lQeVZBSzVHNzhoZFlwRUcxeXV4b2lROGZ5cDVXdjdULzlBY3NDQUlCUFJ4dDFMaWR5N3YzOEdhM3JseXdBd0tRSU5tZ3RnTWlWOS9ObnRhNWZ2UGtCbTljQTErSDc0WlJNQTA4QVFQOFUyQnV0czE4TmtZYWorVW10NjI5OCtnTU9Dd0FBOWtacmRZY1FHVG1hUDZjOVJxc0FBTk1pV0tNN2hFakwwZng1N1RHRE5qOHdvZ0FBc3lMWUY2M1dIVUtrNUVqK2d2YVlZWnNmRUNvQUFOZ1hWVTJHRVExMUpOOHdHbWRWQUlCNUVRREF2cWhpT3BRSUFIQWtQMlU4ZHFuTkR5Z1dBR0JYQlB1anN1bFF5cmpEK1duanNhTTJQNkJSQUlCdEVSUk5oMUpHSGM2M2pNZXFiSDVBc3dBQXV5SUFnUDNSaE0xd3lvREQrYmJWZU5YTkR4Z1VBR0JmQkFCd0lGcGxPd1dsektGOHgzb09uYzBQR0JZQTRLWUlBT0JBbEhjeERTWFlvWHprWkI3ZHpROVlGQURncmdqNkRrU2ZjamtkeGRpaC9FV244NWxzZnNDeUFBRDNSVUNreTNUekE4Q3lrRGNuc21XNy81eHVYcDRHNUl1ckI2LzFDYkFZVHdQeXdlVStFOXV3UEEzSU5Za0hyUGdUbTRWQXRpUTdDMjh0Q3d1QmRQbG9xYjMzN0N3RUdzWG5hOG1nTDFwWkROUVg2ZzJVL3dFVVVTMlJzK2lXc1FBQUFBQkpSVTVFcmtKZ2dnPT0iLCAic2l6ZXMiOiAiMTkyeDE5MiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQVlBQUFEMGVOVDZBQUFjdFVsRVFWUjRuTzNkZDR3bFYzWWY0Tk5MTHJuajdwbU96RGt0dWN0ZFVqbHJKYTF5WE9XY2M4NVpzb0p0NVdqTFVUQmdHekJzR0RBRUdEWU1BNElCMjRBaFkyMWh3VXh1WG01ZzZpWTdjaGlHSFAveDJNUG1USWYzWGxmVnViZnErLzRpaUptcDA2LzczblBxOSs2cm5nbUtkT0xFN05uc0dnQ2FjdnIwemt4MkRieVdiMGdTRFI3Z1ZRYUU3bm5CTzZEWkEwek9VTkF1TDI0TE5IeUE1aGtJbXVYRmJJQ0dEOUE5QThIeGVQR21wT2tEbE1Nd01Ea3YyQVEwZllEeUdRYkc0MFU2Z3FZUFVDL0R3TUc4TUFmUStBSDZ3eUJ3SVMvSUhwbytRUDhaQmthOENLSHhBd3pSMEFlQlFYL3hHajhBUXgwRUJ2bEZhL3dBbkc5b2c4Q2d2bGlOSDRDakRHVVFHTVFYcWZFRE1LbStEd0t2eXk2Z2Jaby9BTlBvZS8vbzdYVFQ5MjhjQU4zcFl4clF1eTlJNHdlZ0xYMGFCSHIxRm9EbUQwQ2IrdFJuZWpISjlPa2JBa0FkYWs4RHFrOEFOSDhBTXRUZWY2b2VBR3AvOFFHb1c4MTlxTXI0b3VZWEhJQitxdTB0Z2VvU0FNMGZnQkxWMXArcW1sWnFlM0c3Y0hwMU83c0VZTUJPck14bGwxQ2NXcEtBS29vY2V1TS92YnFWWFFMQXhFNnNuTXd1SVZYcGcwRFJ4VVVNci9tZlh0M01MZ0dnTlNkV1RtV1gwS21TaDRCaUM0c1lSdlBYOElFaEc4SkFVT29RVUdSUkVmMXQvcWRYTjdKTEFDaldpWlg1N0JKYVVlSVFVRnhCRWYxci9wbyt3T1Q2Tmd5VU5nUVVWVXhFdjVyLzZkWDE3QklBcW5kaVpTRzdoTWFVTkFRVVUwaEVQNXEvcGcvUW5qNE1BNlVNQVVVVUVWRi84eis5K2t4MkNRQ0RjV0psTWJ1RVl5bGhDRWd2SUtMdTV2K2N4ZytRNWcwVkR3TFpRMEQ2QUZCcjgzOXU5ZW5zRWdCNHhSdFdsckpMbUVybUVKQTZBTlRZL0RWK2dITFZPQWhrRFFGcEEwQnR6Zis1MWJYc0VnQVkweHRXbHJOTG1FakdFSkF5QU5UVS9EVitnSHJWTkFoMFBRUjBQZ0RVMHZ5ZlcxM05MZ0dBaHJ4aFpTVzdoTEYwT1FTOHJxc0xSV2orQU9Tb1pWL3ZzazkyTm1uVTBQeWZXMzBxdXdRQVd2YUdsY3V5U3poU0YwbEFKd05BRGMzL2VjMGZZREF1TlFURXhXMys0N1Y0ZnZYSmlDaCtSZ0dnSWMrdlBobVhybHllWFVhcTFoT0FrdS8rUjQwZmdDRXJlUkJvTXdWb2RRQW91L2sva1YwQ0FJVzRkT1dLN0JJTzFOWVEwTnFuQURSL0FHcFJjbDlvcTU4TzZnekE4NnVQdi9KZnhjNG1BQ1RaN1JHWHJseVpYRWszV2trQVNyejdmN1g1QThEQlN1d1hiZlRWeHQ5WEtMUDVQNVpkQWdDVnVYVGxxdXdTTHREa2VZQkdCNEFTbS84TG1qOEFVN3FreDBOQXI4OEF2TEQ2c2ZCK1B3RFRlbUgxWTNISnl0WFpaYlNpc1RNQXBkMzlqNW8vQUJ4UGFmMmtxWDdiU0l4UVh2UC9hSFlKQVBUTUpTdlhaSmZ3R3NkOUs2RFQzd2JZQmMwZmdEYjByYjhjT3dFbzZlNy9oZFdQWkpjQVFNOWRzbkp0ZGdubkhDY0Y2RTBDb1BrRDBJVys5SnRqSlFDbDNQMi9zUHJoN0JJQUdKaExWcTdMTGlFaXBrOEJwaDRBU21uK0wycitBQ1I1ZmNWRFFOWFBBWGh4OWRId09YOEFzcnk0K21pOGZ1WDY3REttTXRVWmdCTHUva2ZOSHdCeWxkQ1BwdW5MRlNjQTZUTUlBRlJyNGdTZ2pMdi9EMldYQUFEbmxOQ1hKdTNQMVNVQUw2NStNTno5QTFDYUYxYy9HSzlmdVRHN2pMRk5sQUJrMy8yUG1qOEFsQ203VDAzU3B5dExBTno1QTBBVHh2N2NZUGJkLzVuVkQyUmVIZ0RHZHZIS1RhblhIK2U1QUZVa0FHZFczeC91L2dHb3hablY5OGZGS3pkbmwzR29zYzRBWk43OWo1by9BTlFsczMrTjA3Y3JTQURjK1FOQTA0citiWUJuVnQrWFhRSUFUSzNrUG5ia0lZR3MrUC9NNm5zekxnc0FqYnQ0NWRhVTZ4NTJHTERjdHdDTzlZdUtBWURESE5wbTArNysxOTZUY1ZrQWFNM0Z5N2VsWFBlZ0ZLRElCTUROUHdDMHE3Z0U0S1cxZDNkOVNRRG94RVhMYit6OG1nY2xBQWQrQ2lEN3lYOEF3UEVkMU04UFRBQnk3djRmNmZxU0FOQ3BpNVp2Ny95YSs2VUFSVDhIQUFCb3g3NEpRTTdkLzhOZFh4SUFVbHkwZkVmbjF6dy9CWkFBQU1BQUZaRUF2TFQyVUplWEE0QjBGeTIvcWRQcm5aOEFYUEFjZ0l6NDMrZitBYUJkSjA3TW50MDdCRnpRZTdzZUFGNWVlN0RMeXdGQU1WNjMvT1pPcjdkM0FIQUdBQUFHS0RVQmVIbnRnYTR1QlFCRmV0M3luWjFkNjhBRXdOUC9BS0MvOXZiNTVGOEdaTjRBZ0F4cFp3QmVYcnMvNjlJQVVJeXNmcGlZQUxqN0I0QXM1eEtBYmcvLzNkZlZwUUNnZUYzMnhkMStuNUlBekxqN2gwR2FXYjRyenE3ZG0xMEdFSjREQUhSa1p2bXU3QktBUFRwUEFNNnUzUlBlLzRjaHMvNWhQMmZYN29tWjViczd1NTRFQUdoZGw1c2FNSjZMSTdwK0FKRHBINFprWnZuanp2cy85Z0RJZHVMRTdGa0pBQUFNVUtkbkFNNnV2U3RNL3pBY004c2Z2OC8vdFFmQVFjNnV2ZXVBZGRNOENRRFFtZEZOQUZDQ1RoTUFuLytIQVZuK2hBditsejBBeWlFQkFKcTNUL01IeXRKZEFyRDJ0K0c5UHhnNmV3QWNhZTF2STVZL3NmWExTQUNBWm5Xd2NRSEhkM0YzendBdytVUHZMWC9TRVgvQVBnQ2w2UEFRb0lVUDJBZWdGTjRDQUpxeC9NblpGUUFUNkNZQldIdG5tUHloeDVZL1pjdy9hQitBc2F5OWM0SjFOWjFPQm9DWkxpNENwQm0zcmRzTFlIeHRqOHNkblFFdzlVTmZuVjMrMUVuK2RHdDFBSk54QmdBQUJrZ0NBRXp0N1BLblRmbzNXcWtEbUp3RUFKaktwTTEvWnUzL3RGUUpNQTBKQU5BUit3Q1VwUFVFWUdidGI5cStCTkN4czh1Zm5sMENjRXdkSkFDbWZ1aVRzOHVmTWUzZmJMUU80SGhhSHdCODdoZjZaZG8yYmkrQXlmVGdPUUNtZnVpTGw1Yy84eGgvMjE0QUpmRXBBR0FzeDJ2K1FHbmFUd0JtVFAxQTJBdWdNQklBNEVndkwzMVdkZ2xBdzV3QkFBNzE4dEpuTi9RdjJRdWdKQklBQUJnZ0NRQndvSmVYM3RiZ3YyWXZnSko0RGdEUUNYc0JsRVVDQU96cnBhWFBhZXpmdXVqcC94bjJBaWlMTXdEQUJacHMva0NaSkFCQUIrd0RVQm9KQVBBYUx5MTlibllKUUFja0FNQTVMeTE5WGt2L3NuMEFTaU1CQUlBQmtnQUFFUkh4MHRMYlcvelg3UU5RR3M4QkFPSk1xODNmUGdBbGtnQUFIYkFQUUdtY0FZQ0JPN1AwK2RrbEFBa2tBRUFIN0FOUUdna0FETmlacFMvSUxnRklJZ0dBZ1RxejlJVWRYczArQUtXUkFBQ3R1dmpwdjg0dUFkaUhCQUFHNk16U0YzVjROWHNBbE1oekFHQmdYdXkwK2RzRG9GUVNBS0JsOWdBb2tUTUFNQ0F2TG4xeGRnbEFJU1FBTUJBdkxuMUowcFh0QVZBaUNRQUFESkFFQUFiZ3hhVXZUYnk2UFFCS0pBRUFnQUdTQUVEUHZiajBaY2tWMkFPZ1JCSUE2TEg4NWcrVXFvTUhBWm4rWWNqc0FWQW1DUUQwMUF0TFg1NWRBbEF3WndDZ2gxNVkrb3JzRWlJaTRwS24vMHZZQTZCTUVnQUFHQ0FKQVBUTUMwdGZtVjNDSHRZL2xFb0NBRDFTVnZNSFNpWUJBRnBrL1VPcEpBRFFFeThzZlZWMkNVQkZQQWNBYUkzMUQrV1NBRUFQUEwvMGp1d1NnTW80QXdDVmUzN3BxN05MT0lUMUQ2V1NBQURBQUVrQW9HTFBMMzFOZGdsSHNQNmhWQklBcUZUNXpSOG9tUVFBYUpIMUQ2V1NBRUNGbmwvNjJ1d1NqblRwMDMrVlhRSndDTThCZ01vOHQvUjEyU1dNeGRxSHNyWC9Gc0JNNjFjQVNtVHRROUdjQVlDS1BMZjQ5ZGtsVE1EYWg1STVBd0FBQXlRQmdFbzh0L2dOMlNWTXlOcUhra2tBb0FMMU5YK2dkQklBb0NYV1BwUk1BZ0NGZTI3eEc3TkxBSHJJY3dDZ1lLY1h2eW03aEtsWisxQTJDUUFBREpBekFGQ28wNHZmbkYzQ01WbjdVRElKQUJTby91WVBsRTRDQURUdXhEUC9QcXg5S0pzRUFBcHpldkZic2tzQUJrQUNBQVU1dmZpdDJTVTB4THFIMGtrQUFHQ0FQQWNBQ3ZIczRyZGxsOUFZNng3SzV5MEFvQVhXUFpUT1d3QlFnR2NYdnoyN0JHQmdKQUNRN05uRjc4Z3VvUVhXUFpST0FnQUFBeVFCZ0VUUExuNW5kZ2t0c2U2aGRCSUFTTkxmNWcvVVFBSUF0TUM2aDlKMThCd0E0SHc3aTkrVlhVS3JySHNvbndRQU9yYXorTjNaSmJScTlwbC9IZFk5bE04WkFBQVlJQWtBZEdobjhYdXlTK2lBTlE4MWtBQUF3QUJKQUtBak80dmZtMTFDUjZ4NXFJRUVBRG93bk9ZUDFFSUNBRFRNbW9jYWVBNEF0R3g3OGZ1eVMraVVOUTkxa0FCQWk3WVh2eis3aEFUV1BOVEFHUUFBR0NBSkFMUmtlL0VIc2t0SVlzMUREU1FBMElMaE5uK2dGaElBb0dIV1BOUkFBZ0FOMjE3OHdld1Mwc3c5ODVmWkpRQmprZ0FBRGJMZW9SWVNBR2pROXVJUFpaY0FNSllPSGdUa2pvQmgyRnI4NGV3UzBsbnZVQThKQUFBTWtETUEwSUN0eFIvSkxxRVExanZVUWdJQXg2VDVBeldTQUFBTnN0NmhGaElBT0lhdHhSL05MZ0ZnS3UwbkFEUHVDT2lucllVZnl5NmhQTlk3VkVNQ0FBQUQ1RGtBTUlYTmhSL1BMcUZJMWp2VVF3SUFBQVBrVXdBd29jMkZuOGd1b1VpbjF2OGlySGVvaHdRQUpxRDVBMzBoQVFBYVlxMURUU1FBTUtiTmhaL01MZ0dnTVJJQUdNUG13azlsbDFBQmF4MXFJZ0VBZ0FIeUhBQTR3c2JDVDJlWFVBVXBTYTc1OVQvUExvSEtTQURnRUpvL05kRDhtWVl6QUFBVm0xLy9zN0RQTWcwSkFCeGdZK0Zuc2tzQWFJMEVBUGF4c2ZDejJTWEFrZWJYL3pUc3NVeExBZ0JRb1ZIemgrbEpBT0E4R3dzL2wxMENIR3ArL1UvQzNzcHhTUUFBWUlBOEJ3RDJXRi80K2V3UzRGQUw2MzhjN3Y1cGdnUUFYcUg1VTdwUjg0ZG1PQU1BVUlHRjlUOEsreWxOa2dCQVJLd3YvRUoyQ1FDZGtnQXdlT3NMdjVoZEFoeHFZZjBQdzE1SzB5UUFBQVViTlg5b25nU0FRVnRmK0tYc0V1QkFDK3QvRVBaUTJpSUJZTEEwZjBvMmF2N1FIczhCQUNpUXZaTzJTUUFZcEdjV2ZqbTdCRGpRNHZydlo1ZkFBRGdEQUZDUXhmWGZDL3NtWFpBQU1EalBMUHhLZGdtd3IxSHpoMjVJQUJpVVp4WitOYnNFT0lUOWt1NUlBQUFLc0xqK3U5a2xNREFTQUFiam1ZVmZ5eTRCOXJXNC9qdGhyNlJyRWdBR1FmT25WS1BtRDkzekhBQ0FSUFpJc2tnQTZMMm5GMzQ5dXdUWTE5TDZQOGd1Z1FGekJvQmVlM3JoNzJhWEFQdGFXdi83WVg4a2t3UUFvR09qNWcrNUpBRDAxdE1MdjVGZEFoekF2a2crQ1FCQWg1YlcvMTUyQ1JBUkVnQjY2dW1GMzh3dUFTNnd0UDdiWVUra0ZCSUFla2Z6cDBTajVnL2w4QndBZ0pZdHIvOVd1UE9uTkJJQWVtVnQ0YmV5U3dDb2dqTUE5TWJhZ29pVjhpeXYvMmJZQnltUkJBQ2dKYVBtRDJWcVB3R1lNZm5TdnJWNUg2MmlMTXNidnhIdS9DbVp0d0NvM3RxOHA2cFJJbnNmWmZNV0FFRERsamY4RGdyS0p3R2dhbXZ6ZnBzYVpWbmUrUFd3NzFFRENRQkFRMGJOSCtyZ1FVQlVhM1grZDdKTGdOZXczMUVUQ1FCVjB2d3B6Y3JHcjJXWEFCTnhCZ0RnbUZZMmZqWHNkZFJHQWtCMVZ1ZC9ON3NFT0dmVS9LRStFZ0Nxc2pyL2U5a2x3RGtyRzc4UzlqaHFKUUVBZ0FHU0FGQ04xZm5menk0QnpsblorT1d3djFFekNRQlYwUHdweWFqNVE5MDhCd0JnQXBkdC9GSzQ4NmNQSkFBVTc2bjVQOGd1QWFCM25BRUFHTk5sRzc4WTlqVDZRZ0pBMFo2YS84UHNFaUFpZHBzLzlJY0VnR0k5TmY5SDJTVkFSRVJjdHZFTFlTK2pieVFBQURCQUVnQ0s5TlQ4SDJlWEFCRVJjZG5HejRkOWpENlNBRkFjelo5U2pKby85SlBuQUFEczQvS05ud3QzL3ZTWkJJQ2lQRG4vSjlrbEFBeUNNd0FVNDhuNVA4MHVBU0lpNHZLTm53MTdGMzBuQVFEWVk5VDhvZjhrQUJUaHlmay95eTRCNHZLTm53bDdGa01oQVNDZDVrOEpSczBmaGtNQ0FCQVI5aXFHUmdKQXFpZm4venk3QklqTE4zNDZ1d1Rvbk9jQUFJTjJ4Y1pQaGJ0L2hrZ0NRSm9uNXY5aGRna00zS2o1d3pBNUEwQ0tKK2IvVVhZSkVQWW5oa3dDQUF6U0ZScy9tVjBDcEpJQTBMa241djhpdXdRRzdvcU5ud2g3RTBNbkFhQlRtai9aUnMwZmtBQUFBMk5QZ2dnSkFCMTZZdjRmWjVmQXdGMng4ZVBaSlVBeFBBZUFUancrLzAreVMyRGdydHo0c1hEM0Q2K1NBQUM5TjJyK3dGN09BTkM2eCtmL2FYWUpETmlWR3o4YTlpRzRrQVFBQUFaSUFrQ3JIcC8vWjlrbE1HQlhidnhJMklOZ2Z4SUFXcVA1azJuVS9JR0RTQUNBM3JseTQ0ZkQzZ09Ia3dEUWlzZm4vM2wyQ1FBY3duTUFhTVZWR3orVVhVTHZQRGIvTDdKTHFNTG9aOCsrQTBlUkFBQzlZZkNFOGJWL0JtREdKQTdIOWRpcHY4d3VvWGhYYmY1Z3VQT0g4VWtBQUdDQWZBb0FxTjVWbXo4UTlocVlqQVFBcU5xbytRT1RrZ0FBMWJwcTgvdkRIZ1BUa1FCQTRSNDc5Uyt6U3dCNnlITUFnQ3BkdmZsOTRlNGZwaWNCQUtvemF2N0FjVGdEQUZUbDZzM3ZEZnNLSEo4RUFLakdxUGtEVFpBQVFNRStkdXBmWlpkUUdQc0pORVVDQUZUaDZzM3Z5UzRCZWtVQ0FCVHY2czN2RG5zSk5Fc0NBQlJ0MVB5QnBra0FnTUxaUTZBTkhUd0lDSmpHUjAvOW0rd1MwbDJ6K1YzWkpVQnZTUUNBSWwyeitaMWgvNEQyT0FNQUZHZlUvSUUyU1FDQUF0azNvRzBTQUtBbzEyeCtSM1lKTUFnU0FDalFSMC85Mit3U1VseXorZTFoejRCdVNBQ0FJb3lhUDlBVkNRQ1E3cHJOYnd0N0JYVExjd0NBZFBZSjZKNEVBRWgxN2VhM2huMEN1dWNNQUJUbUk2ZitYWFlKblJrMWZ5Q0RCQUJJY2UzbXQ0VDlBZkpJQUFCZ2dDUUFRT2V1M2Z6bXNEZEFMZ2tBMEtsUjh3ZXlTUUNnSUI4NTlSK3lTMmpWdFp2ZkZQWUVLRU1IendHdzJJRVIrd0dVdzFzQVFDZXUyL3pHN0JLQVBid0ZBTFR1dXMxdkNIc0JsRVVDQUxScTFQeUIwa2dBb0JBZlB2VWZzMHRvaVQwQVNpUUJBRnB6M2ViWFo1Y0FIRUFDQUxUaXVzMnZDK3NmeWlVQkFCbzNhdjVBeVR3SEFHalU5WnRmRys3OG9Yd1NBQ2pBbzZmK0tyc0VZR0NjQVFBYWMvM20xNFExRDNXUUFBQ05HRFYvb0JZU0FPRFlydC84NnJEV29TNFNBQUFZSUFrQUpIdjAxSC9LTHVGWXJ0OThSMWpuVUovMkI0Q1oxcThBSkxsKzZ4M1pKUUJUOGh3QVlDbzNiSDFWdVBPSGVqa0RBQUFENUF3QU1MRWJ0cjR5ckcyb213UUFFbjNvNUgvT0xtRmlvK1lQMUU0Q0FJenRocTJ2Q0dzYStrRUNBSXhsMVB5QnZwQUFBR095bHFGUEpBREFrVzdZK3ZMc0VvQ0dlUTRBSlBuZ3lmK2FYY0pZYnR6NnNuRDNELzBqQVFBT05HcitRQjg1QXdBY3d2cUZ2cElBQVB1NmNldExzMHNBV2lRQkFDNXc0OWFYaExVTC9TWUJnQVFmUFBuZnNrczQwS2o1QTMwbkFRRE9ZODNDRUVnQWdITnUzUHJpN0JLQWpuZ09BQkFSRVRkdGZWRzQrNGZoa0FBQXJ6Ui9ZRWljQVlDT2ZlRGtYMmVYc0EvckZJWkdBZ0FEZDlQV0YyYVhBQ1NRQU1DQTNiVDFCV0dOd2pCSkFHQ2dSczBmR0NvSkFBelFUVnVmSDlZbURKc0VBRHIwZ1pQL1Bic0VnSWlRQU1EZzNMVDE5ckF1Z1E0ZUJBU1U0dWF0dDJlWEFCUkNBZ0FEY2ZQVzU0WDFDT3h5QmdBQUJrZ0NBQjE1LzhuL2tYYnRtN2MrTjZ4RllDOEpBUFRjcVBrRHZKWUVBSHJzNXEzUENXc1EySThFQUFBR1NBSUFQWFh6MXR2QytnTU80amtBMElIM25meGZuVjd2bHEyM2RYbzlvRDRTQU9pWlc3WStPNnc3NENqT0FFQ1BqSm8vd05Fa0FOQXIxaHN3SGdrQTlNUXRXNStWWFFKUUVRa0F0T3g5Si85MzY5ZTRaZXN6dzFvREppRUJnTXFObWovQVpDUUFVRDFyREppYzV3QkF4VzdkK296c0VvQktTUUNnVXJkdWZYcFlYOEMwbkFHQUZyMzM1TiswOHUrT21qL0E5Q1FBVUNYckNqZ2VDUUJVNXRhdFQ4c3VBZWlCOWhPQUdYY3EwSlJidHo4MTNQMERUWkFBUUNWR3pSK2dHYzRBUUV2ZU8vZk9odjlGYXdsb2p1Y0FRQVZ1Mi82VTdCS0FucEVBUU9GdTIvN2tzSTZBcHJWK0J1QTljLyszN1V0QWI0MmFQMER6T2tnQUl0eTl3T1J1Mi82a3NIYUF0dmdVQUxUZ1BYUC9MN3NFZ0VOSkFLQkF0MjEvWWxnM1FKc2tBRkNZVWZNSGFKY0VBQXB5Mi9ZbmhQVUNkS0dUQWNDekFHQTgxZ3JRbFprVEoyWTd1ZDE0NC9iSGQzRVpTUGZ1dVhkTjlmZXNFV0RYdFB2SUpKd0JnQUpvL2tEWE9qb0RFT0Y5VGRqZkc3Yy9McXdQb0dzWG56NjkwOUhiQURZNDJKKzFBWFRQV3dDUTZJM2JkMmVYQUF6VVRFUkVkd2NCNytyaU1wRG0zWFAzanYxbnJRZGdQNVBzSThjaEFZQUVtaitRcmNORGdCRXozdXVFdUgzN3JlRjlmeUNiQkFBQUJxalRCT0NSdWZ2aTl1MjNkSGxKS01ybzU5L2RQN0MvUitidTcreGFFZ0JveUZFTDEvQUxsT1RpaUlqdW5nVVE0ZTZISWJwOSs4N3dzdytVNHZUcG5Sa0pBQUFNVUtkbkFDSWlIcGw3SUc3ZmZuUFhsNFUwbzU5M2QvL0E0UjZaZTdEVDYwa0FvRVdHWGFCVW5TY0FFWjRIUVA4OFBQZlFCZi92anUwM2hUdC9vRlRuRW9EVHAzZG11cnJvZnBzbEFBeFZsMzF4dDkrbkpBQWo3b3pvcnp1Mjd3Zy80MERKMHM0QVBEejNjTmFsb1ZXajVnOHducXgrbUpnQVJMaERvbS91Mkw0OS9Gd0ROWGhOQXREbE9RRG9pNGZuSHNrdUFXQXNlL3Q4YWdMdzhOd2pjY2YyR3pOTGdNYU1mcGJkL1FQamUzanUzV25YOWh3QWFJQkJGcWpOQlpGL2Q3OFQ0RlYzYk4vVzlTVUJJTlhEYysvcC9KcUh2Z1hRN1M4R0duSHdBQURhZGY0NXYzMTdiMFlLOEtidFc3dStKQUNrZUdqdXZaMWY4L3dCd0JrQUFCaWdBOVAzbkJUZ2xxNHZDUUNkZW1qdWZaMWZjNytQK1VzQUFHQ0Fpa29BSWlMZXRIMXp4bVVCb0hVUHpiMC81Ym9USlFDZUNnZ0E5VHVvbngvYTVQTlNnSnN5TGdzQXJYbG83Z01wMXoxb0FFaitaVUQ3RXowQVFMdU83TFZaS2NDYnQyL011Q3dBTk83QnVRK21YUGV3dC9PTFRBQWlRZ3dBQUMwYXE4Mm1wUUE3TjJSY0ZnQWE4K0RzaDFLdWU5UmgvcUtmQTVEMW9nRkFFMHJ1WStXK0JYQ08zNjhPQUUwYkt3SElmQ2JBZzdPUFpsMGFBS2FXMmIvRzZkdGpOL2FzY3dDNzNyeHpYZWJsQVdCc0Q4NStPUFg2alE0QUVmbER3SjJHQUFBSzkwQUZ6VCtpaWpNQWV6a1BBQUJObU9oVEFObS9IK0NCMlk5a1hoNEFEcFhkcHlicDB4TTM5T3kzQVNJaTd0eTVKcnNFQUhpTkIyWS9tbDNDUkFQQXhNOEJ5RTRCSXNwNGtRRmdWd2w5YWRMK1hOa1pnTDNTZ3dnQXFOWlVUd0lzSXdYNFdIWUpBRkJFUDVxbUwwL2R5RXM0Q3hBUmNlZk9WZGtsQURCUUQ4dytsbDFDUkhROEFFU1VNd1M4eFJBQVFNZnVyN2o1UnpUd1MzZkxHUUt1ekM0QmdJRzRmL2J4N0JJaTRuaHZ5UmY5MndBblVjbzNBNEIrNjB1L2FlUXdYeWtwUUVURVczYXV5QzRCZ0o2NmYvYUo3QkxPT2U2Qi9ONGtBTHRLK3VZQTBCOTk2eStOZlp5dnBCUWdJdUl0TzVkbmx3QkFUOXcvKzJSMkNhL1J4TWZ4RzBzQVNuZzJ3RjZsZmJNQXFGTnAvYVNwZnR0bzB5NHRCWWlJZU12T1pka2xBRkNwKzJlZnlpN2hBa1VPQUJGbERnRnZOUVFBTUtIN2V0ejhJMW9ZQUNKS0hRSldza3NBb0JMM3phNW1sM0NCcHQ5cWIrVlRBS1dkQjRnbzg1c0pRSGxLN0JkdDlOWFdHbldKS2NDdXQrNHNaNWNBUUdIdW0xM0xMdUZBYlF3QXJUMEhvTVFVWUZmSjMyUUF1bGR5WDJpcm43YmVwTXRPQXBheVN3QWcyWDJ6VDJlWGNLQTJiNlk3dVVzdmVRaUlNQWdBREZISmpUK2kvU1RkQVBDS3QrNHNacGNBUUVmdW0zMG11NFFqOVdJQWlLaGpDTGpMRUFEUWUvZHEvaEhSNFFBUVVjY1FFQkZ4MTg1Q2Rna0FOT3plMmZYc0VzYlMxU0g2VG44YllNbWZETmlybGg4U0FNWlR5NzdlWlo5TWFjaTFKQUVSRVhmdHpHZVhBTUNVN3AzZHlDNWhiRjNmSktmZGtkYzBCRVFZQkFCcVVsUGpqOGhKeUZNaitkcUdnSWlJdTNaT1paY0F3QUh1bmQzTUxtRmlXVytQcDc4blgrTVFFR0VRQUNoSmpZMC9JdmRzWFBvQUVGSHZFQkFSY2RmT3lld1NBQWJyM3RtdDdCS21sbjB3dm9nQklLTHVJU0FpNG02REFFQm43cW00OFVma04vK0lnZ2FBaVBxSGdJaUl1M2Ztc2tzQTZLMTdacmV6U3ppMkVwcC9SR0VEUUVRL2hvQmRoZ0dBNCt0RDA5OVZTdk9QS0hBQWlPalhFQkFSY2ZmT2JIWUpBTlc1WjNZbnU0UkdsZFQ4SXdvZEFDTDZOd1RzTWd3QUhLeHZUWDlYYWMwL291QUJJS0svUThCZWQrLzhuZXdTQU5MY00vdHNkZ210SzdINVJ4UStBRVFNWXdqWXkwQUE5TmtRR3Y1ZXBUYi9pQW9HZ0lqaERRSG51M3ZuUkhZSkFCTzdaL1owZGdtcFNtNytFWlVNQUx1R1BnZ0FVTDdTRy8rdVRuOGQ4SEhWOHFJQ01FdzE5YW1xQm9DSXVsNWNBSWFqdHY1VVZiSG44NVlBQU5scWEveTdxa3NBOXFyMVJRZWdIMnJ1UTFVUEFCRjF2L2dBMUt2Mi9sTjE4ZWZ6bGdBQWJhdTk4ZStxUGdIWXF5L2ZGQURLMUtjKzA1c3Y1SHpTQUFDYTBxZkd2NnQzWDlENURBSUFUS3VQalg5WHI5NEMyRStmdjNrQXRLZnYvYVBYWDl6NXBBRUFIS1h2algvWElMN0k4eGtFQURqZlVCci9ya0Y5c2VjekNBQXd0TWEvYTVCZjlQa01BZ0RETTlUR3YydlFYL3o1REFJQS9UZjB4ci9MaTNBQXd3QkFmMmo2Ri9LQ0hNRWdBRkF2amY5Z1hwZ0pHQVlBeXFmcGo4ZUxOQ1hEQUVBNU5QM0plY0VhWUJnQTZKNm1menhldkJZWUNBQ2FwK0UzeTR2WkFRTUJ3T1EwL0haNWNaTVlDZ0JlcGRsMzcvOERvckV0SEhWNkhoc0FBQUFBU1VWT1JLNUNZSUk9IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19">
+    <meta name="theme-color" content="#09090b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Work Up">
+    <link rel="icon" href="data:image/png;base64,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">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+
+        :root {
+            --neon-blue: #00f5ff;
+            --neon-green: #39ff14;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .task-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 245 255 / 0.15);
+        }
+
+        .completed {
+            opacity: 0.75;
+            position: relative;
+        }
+
+        .completed::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #39ff14, transparent);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 20px -5px var(--neon-blue),
+                        0 0 30px -5px var(--neon-blue);
+        }
+
+        .glow-green {
+            box-shadow: 0 0 20px -5px var(--neon-green),
+                        0 0 30px -5px var(--neon-green);
+        }
+
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s backwards;
+        }
+
+        /* Floating Count Button */
+        .fab {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #00f5ff, #39ff14);
+            color: #111;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgb(57 255 20 / 0.5),
+                        0 0 0 6px rgba(57, 255, 20, 0.2);
+            transition: all 0.3s ease;
+            z-index: 50;
+            border: none;
+            cursor: pointer;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px -10px rgb(0 245 255 / 0.6);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 min-h-screen pb-12">
+    <div class="max-w-screen-2xl mx-auto">
+        <!-- HEADER -->
+        <header class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="px-8 py-6 flex items-center justify-between">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-bolt text-zinc-950 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-4xl font-semibold tracking-tighter text-white neon-text" style="font-family: 'Space Grotesk', sans-serif;">Work Up Jobs</h1>
+                        <p class="text-xs text-zinc-500 tracking-[2px] uppercase">PREMIUM PRODUCTIVITY</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-x-8">
+                    <div id="current-date" class="text-zinc-400 font-medium flex items-center gap-x-2"></div>
+
+                    <button onclick="resetProgress()"
+                            class="flex items-center gap-x-2 px-5 py-2.5 bg-zinc-900 hover:bg-red-950 border border-zinc-700 hover:border-red-500 rounded-2xl text-sm font-medium transition-all active:scale-95">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="px-8 pt-8 pb-6">
+            <!-- HERO PROGRESS -->
+            <div class="glass rounded-3xl p-8 border border-white/10 glow-blue mb-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-x-3 mb-3">
+                            <span class="px-4 py-1.5 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded-3xl border border-emerald-500/30">TODAY'S FOCUS</span>
+                        </div>
+                        <h2 class="text-6xl md:text-7xl font-semibold tracking-tighter text-white neon-text" id="progress-text">0 / 30</h2>
+                        <p class="text-zinc-400 text-xl">tasks completed</p>
+                        <button onclick="quickDone()"
+                                class="mt-5 flex items-center gap-x-2 px-6 py-3 bg-gradient-to-r from-cyan-400 to-emerald-400 text-zinc-950 rounded-2xl text-sm font-bold active:scale-95 transition-all glow-green">
+                            <i class="fa-solid fa-check"></i>
+                            <span>DONE +1</span>
+                        </button>
+                    </div>
+
+                    <div class="flex-1 max-w-md">
+                        <div class="h-3 bg-zinc-900 rounded-3xl overflow-hidden border border-white/5">
+                            <div id="progress-bar"
+                                 class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 progress-bar rounded-3xl w-0"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-zinc-500 mt-2">
+                            <div>PROGRESS</div>
+                            <div id="percentage">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+                <div class="lg:col-span-7 glass rounded-3xl p-8 border border-white/10">
+                    <h3 class="uppercase text-xs tracking-widest text-zinc-500 mb-6">Dashboard</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-zinc-900/70 rounded-2xl p-6 border border-white/5">
+                            <div class="text-emerald-400 text-4xl font-semibold" id="stat-total">30</div>
+                            <div class="text-zinc-400 text-sm">Total Tasks</div>
+                        </div>
+                        <div class="bg-zinc-900/70 rounded-2xl p-6 border border-white/5">
+                            <div class="text-white text-4xl font-semibold" id="stat-completed">0</div>
+                            <div class="text-zinc-400 text-sm">Completed</div>
+                        </div>
+                        <div class="bg-zinc-900/70 rounded-2xl p-6 border border-white/5">
+                            <div class="text-amber-400 text-4xl font-semibold" id="stat-remaining">30</div>
+                            <div class="text-zinc-400 text-sm">Remaining</div>
+                        </div>
+                        <div class="bg-zinc-900/70 rounded-2xl p-6 border border-white/5 glow-green">
+                            <div class="text-cyan-400 text-4xl font-semibold" id="stat-percent">0%</div>
+                            <div class="text-zinc-400 text-sm">Completion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote -->
+                <div class="lg:col-span-5 glass rounded-3xl p-8 border border-white/10 flex flex-col">
+                    <div class="flex-1">
+                        <i class="fa-solid fa-quote-left text-5xl text-zinc-700"></i>
+                        <p id="quote-text" class="text-lg italic text-zinc-300 mt-6 leading-relaxed">
+                            "The secret of getting ahead is getting started."
+                        </p>
+                        <p id="quote-author" class="text-emerald-400 text-sm mt-4">- Mark Twain</p>
+                    </div>
+                    <button onclick="newQuote()"
+                            class="mt-6 text-xs flex items-center gap-x-2 text-zinc-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>NEW QUOTE</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TASKS -->
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-x-4">
+                    <h2 class="text-3xl font-semibold tracking-tight">Today's Missions</h2>
+                    <div class="px-3 py-1 bg-white/5 text-xs font-mono rounded-xl text-cyan-300" id="task-count">0 of 30 done</div>
+                </div>
+            </div>
+
+            <div id="tasks-grid" class="task-grid">
+                <!-- JS populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING COUNT BUTTON -->
+    <button onclick="showCountModal()"
+            class="fab">
+        <i class="fa-solid fa-chart-simple"></i>
+    </button>
+
+    <!-- COUNT MODAL -->
+    <div id="count-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+        <div class="glass rounded-3xl p-8 max-w-md w-full mx-4 border border-white/10">
+            <h3 class="text-2xl font-semibold mb-6 text-center">Live Count</h3>
+            <div class="text-center">
+                <div class="text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-emerald-400" id="modal-count">0 / 30</div>
+                <p class="text-zinc-400 mt-2">Tasks Completed</p>
+            </div>
+
+            <div class="my-8 h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="modal-progress" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 w-0 transition-all"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div>
+                    <div class="text-emerald-400 text-3xl font-semibold" id="modal-completed">0</div>
+                    <div class="text-xs text-zinc-500">DONE</div>
+                </div>
+                <div>
+                    <div class="text-amber-400 text-3xl font-semibold" id="modal-remaining">30</div>
+                    <div class="text-xs text-zinc-500">LEFT</div>
+                </div>
+            </div>
+
+            <button onclick="hideCountModal()"
+                    class="mt-8 w-full py-4 bg-white text-zinc-900 rounded-2xl font-semibold text-lg active:scale-95 transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 glass border border-white/10 rounded-3xl px-8 py-4 flex items-center gap-x-8 shadow-2xl shadow-black/80 z-50">
+        <button onclick="markAllComplete()"
+                class="flex items-center gap-x-2 text-emerald-400 hover:text-white transition-colors text-sm font-medium">
+            <i class="fa-solid fa-check-double"></i>
+            <span>COMPLETE ALL</span>
+        </button>
+        <div class="w-px h-6 bg-white/10"></div>
+        <div class="text-xs text-zinc-500 flex items-center gap-x-5">
+            <div><span class="text-emerald-400 font-medium" id="footer-completed">0</span> done</div>
+            <div><span class="text-amber-400 font-medium" id="footer-remaining">30</span> left</div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = [
+            { id: 1, title: "Morning meditation", desc: "10 minutes mindfulness practice" },
+            { id: 2, title: "Review goals", desc: "Check alignment with quarterly objectives" },
+            { id: 3, title: "Email inbox zero", desc: "Process and respond to important messages" },
+            { id: 4, title: "Workout session", desc: "45 minutes strength training" },
+            { id: 5, title: "Deep work block", desc: "Focus on primary project for 90 minutes" },
+            { id: 6, title: "Team sync", desc: "Daily standup meeting" },
+            { id: 7, title: "Client follow-up", desc: "Send progress update to top client" },
+            { id: 8, title: "Content creation", desc: "Draft next social media post" },
+            { id: 9, title: "Financial review", desc: "Check expenses and budget" },
+            { id: 10, title: "Learning hour", desc: "Study new framework or language" },
+            { id: 11, title: "Network outreach", desc: "Message 3 industry connections" },
+            { id: 12, title: "Documentation", desc: "Update project notes and logs" },
+            { id: 13, title: "Health check", desc: "Track nutrition and water intake" },
+            { id: 14, title: "Code review", desc: "Review pull requests" },
+            { id: 15, title: "Planning tomorrow", desc: "Prepare tasks for next day" },
+            { id: 16, title: "Gratitude practice", desc: "Write down 3 things you're grateful for" },
+            { id: 17, title: "Backup data", desc: "Ensure all important files are backed up" },
+            { id: 18, title: "Market research", desc: "Read latest industry news" },
+            { id: 19, title: "Skill drill", desc: "Practice public speaking or presentation" },
+            { id: 20, title: "Admin cleanup", desc: "Organize digital workspace" },
+            { id: 21, title: "Creative ideation", desc: "Brainstorm new product features" },
+            { id: 22, title: "Feedback collection", desc: "Ask for input from 2 stakeholders" },
+            { id: 23, title: "Walk & reflect", desc: "30 minute outdoor walk" },
+            { id: 24, title: "Update CRM", desc: "Log all interactions" },
+            { id: 25, title: "Read 20 pages", desc: "Non-fiction or industry book" },
+            { id: 26, title: "Optimize workflow", desc: "Find one process to improve" },
+            { id: 27, title: "Celebrate wins", desc: "Acknowledge today's achievements" },
+            { id: 28, title: "Prepare meals", desc: "Batch prep healthy meals" },
+            { id: 29, title: "Stretch routine", desc: "Full body mobility work" },
+            { id: 30, title: "Evening reflection", desc: "Journal today's lessons" }
+        ]
+
+        // In-memory progress store (no browser storage used)
+        let completedTasks = new Set()
+
+        const quotes = [
+            { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+            { text: "Small daily improvements create stunning results.", author: "Atomic Habits" },
+            { text: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn" },
+            { text: "You don't rise to the level of your goals, you fall to the level of your systems.", author: "James Clear" },
+            { text: "Focus on being productive instead of busy.", author: "Tim Ferriss" }
+        ]
+        let currentQuoteIndex = 0
+
+        function updateUI() {
+            const completedCount = completedTasks.size
+            const total = tasks.length
+            const percent = Math.round((completedCount / total) * 100)
+
+            document.getElementById('progress-text').textContent = `${completedCount} / ${total}`
+            document.getElementById('progress-bar').style.width = `${percent}%`
+            document.getElementById('percentage').textContent = `${percent}%`
+
+            document.getElementById('stat-completed').textContent = completedCount
+            document.getElementById('stat-remaining').textContent = total - completedCount
+            document.getElementById('stat-percent').textContent = `${percent}%`
+
+            document.getElementById('footer-completed').textContent = completedCount
+            document.getElementById('footer-remaining').textContent = total - completedCount
+            document.getElementById('task-count').textContent = `${completedCount} of ${total} done`
+
+            // Keep count modal in sync if it's open
+            document.getElementById('modal-count').textContent = `${completedCount} / ${total}`
+            document.getElementById('modal-progress').style.width = `${percent}%`
+            document.getElementById('modal-completed').textContent = completedCount
+            document.getElementById('modal-remaining').textContent = total - completedCount
+
+            renderTasks()
+        }
+
+        function quickDone() {
+            if (completedTasks.size >= tasks.length) return
+            const next = tasks.find(t => !completedTasks.has(t.id))
+            if (next) {
+                completedTasks.add(next.id)
+                updateUI()
+            }
+        }
+
+        function toggleTask(id) {
+            if (completedTasks.has(id)) completedTasks.delete(id)
+            else completedTasks.add(id)
+            updateUI()
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-grid')
+            container.innerHTML = ''
+
+            tasks.forEach((task, i) => {
+                const done = completedTasks.has(task.id)
+                const card = document.createElement('div')
+                card.className = `task-card glass border border-white/10 rounded-3xl p-6 animate-in ${done ? 'completed' : ''}`
+                card.style.animationDelay = `${i * 30}ms`
+                card.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <input type="checkbox" ${done ? 'checked' : ''}
+                               onchange="toggleTask(${task.id})"
+                               class="w-6 h-6 mt-0.5 accent-emerald-500 cursor-pointer">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-lg ${done ? 'line-through text-zinc-400' : 'text-white'}">${task.title}</h4>
+                            <p class="text-zinc-400 text-sm mt-2">${task.desc}</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="toggleTask(${task.id}); event.stopImmediatePropagation()"
+                                class="text-xs px-6 py-3 rounded-2xl font-medium transition-all ${done ?
+                                'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
+                                'bg-white text-zinc-900 hover:bg-cyan-300'}">
+                            ${done ? '✓ DONE' : 'MARK COMPLETE'}
+                        </button>
+                    </div>
+                `
+                container.appendChild(card)
+            })
+        }
+
+        function resetProgress() {
+            if (confirm("Reset all progress?")) {
+                completedTasks.clear()
+                updateUI()
+            }
+        }
+
+        function markAllComplete() {
+            if (confirm("Mark all tasks complete?")) {
+                tasks.forEach(t => completedTasks.add(t.id))
+                updateUI()
+            }
+        }
+
+        function updateDate() {
+            const el = document.getElementById('current-date')
+            const date = new Date()
+            el.innerHTML = `<i class="fa-solid fa-calendar-day"></i> ${date.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}`
+        }
+
+        function newQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length
+            const q = quotes[currentQuoteIndex]
+            document.getElementById('quote-text').textContent = `"${q.text}"`
+            document.getElementById('quote-author').textContent = `- ${q.author}`
+        }
+
+        // Count Modal
+        function showCountModal() {
+            const completedCount = completedTasks.size
+            const total = tasks.length
+            const percent = Math.round((completedCount / total) * 100)
+
+            document.getElementById('modal-count').textContent = `${completedCount} / ${total}`
+            document.getElementById('modal-progress').style.width = `${percent}%`
+            document.getElementById('modal-completed').textContent = completedCount
+            document.getElementById('modal-remaining').textContent = total - completedCount
+
+            document.getElementById('count-modal').classList.remove('hidden')
+        }
+
+        function hideCountModal() {
+            document.getElementById('count-modal').classList.add('hidden')
+        }
+
+        // Init
+        updateDate()
+        updateUI()
+
+        // Register service worker for offline/installable support
+        // (inlined as a Blob so the whole app stays a single file)
+        if ('serviceWorker' in navigator) {
+            const swSource = `
+                const CACHE_NAME = "workup-jobs-v1";
+                self.addEventListener("install", (e) => { self.skipWaiting(); });
+                self.addEventListener("activate", (e) => { self.clients.claim(); });
+                self.addEventListener("fetch", (event) => {
+                    if (event.request.method !== "GET") return;
+                    event.respondWith(
+                        caches.open(CACHE_NAME).then((cache) =>
+                            cache.match(event.request).then((cached) => {
+                                const fetchPromise = fetch(event.request).then((response) => {
+                                    if (response && response.status === 200) {
+                                        cache.put(event.request, response.clone());
+                                    }
+                                    return response;
+                                }).catch(() => cached);
+                                return cached || fetchPromise;
+                            })
+                        )
+                    );
+                });
+            `
+            const swBlob = new Blob([swSource], { type: 'application/javascript' })
+            const swUrl = URL.createObjectURL(swBlob)
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swUrl).catch(() => {})
+            })
+        }
+    </script>
+</body>
+</html>
